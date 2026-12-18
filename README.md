@@ -1,3 +1,7 @@
+<!-- omega-reference-overview -->
+> **OmegaShell research reference:** Multi-chain explorer reference — OpenScan. This repository preserves upstream documentation and is maintained for evaluation in [OmegaXi](https://github.com/OmegaShell/OmegaXi). It is not a standalone released Omega product. Existing upstream attribution and license terms apply.
+<!-- end omega-reference-overview -->
+
 <p align="center">
   <img src="https://openscan-explorer.github.io/explorer/openscan-logo.png" alt="OpenScan Logo" width="128" height="128">
 </p>
