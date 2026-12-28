@@ -80,9 +80,9 @@ export function useNetworkDashboard(network: NetworkConfig | number): DashboardD
       }
       // Fetch network stats, gas prices, and price in parallel
       // For L2s, price is fetched from mainnet pools
-      const [statsResult, gasPricesResult, priceResult] = await Promise.all([
+      const [statsResult, _gasPricesResult, priceResult] = await Promise.all([
         adapter.getNetworkStats(),
-        adapter.getGasPrices().catch(() => null),
+        Promise.resolve(null),
         rpcUrl && chainId
           ? getNativeTokenPrice(chainId, rpcUrl, mainnetRpcUrl || undefined)
           : Promise.resolve(null),
@@ -129,8 +129,8 @@ export function useNetworkDashboard(network: NetworkConfig | number): DashboardD
 
       setData({
         price: priceResult,
-        gasPrice: stats.currentGasPrice,
-        gasPrices: gasPricesResult?.data || null,
+        gasPrice: null,
+        gasPrices: null,
         blockNumber: stats.currentBlockNumber,
         latestBlocks: blocks,
         latestTransactions: transactions,

@@ -174,7 +174,7 @@ i18n
     },
     detection: {
       order: ["localStorage", "navigator"],
-      lookupLocalStorage: "openScan_language",
+      lookupLocalStorage: "omega.locale.v1",
       caches: ["localStorage"],
     },
   });
@@ -184,6 +184,7 @@ function setDocumentLanguage(language:string) {
 }
 i18n.on("languageChanged",setDocumentLanguage);
 setDocumentLanguage(i18n.language||"en");
+window.addEventListener("storage",e=>{if(e.key==="omega.locale.v1"&&(e.newValue==="fa"||e.newValue==="en")&&e.newValue!==i18n.language)void i18n.changeLanguage(e.newValue);});
 export function L(fa:string,en:string){return (i18n.resolvedLanguage||i18n.language||"en").startsWith("fa")?fa:en;}
 export function networkDisplayName(name:string){const dict:Record<string,string>={"Ethereum Mainnet":"اتریوم شبکه اصلی","Ethereum":"اتریوم","Tron Mainnet":"ترون شبکه اصلی","Tron":"ترون","BNB Smart Chain":"شبکه BNB","Polygon Mainnet":"پالیگان شبکه اصلی","Polygon":"پالیگان","Arbitrum One":"آربیتروم وان","Optimism":"اپتیمیسم","OP Mainnet":"اپتیمیسم شبکه اصلی","Avalanche C-Chain":"آوالانچ C-Chain","RAAKH Testnet (KHAS)":"راخ آزمایشی (KHAS)","RAAKH":"راخ","Tokenomist Mainnet":"توکنومیست شبکه اصلی","Tokenomist Testnet":"توکنومیست آزمایشی","Solana":"سولانا","TON":"تون","Aptos":"آپتوس"};return L(dict[name]||name,name);}
 export default i18n;
