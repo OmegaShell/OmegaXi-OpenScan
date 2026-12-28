@@ -5,14 +5,14 @@ import type { Theme } from "@rainbow-me/rainbowkit";
 // ========== Color Tokens ==========
 export const colors = {
   // Brand
-  primary: "#10b981",
-  primaryHover: "#34d399",
-  primaryMuted: "#059669",
+  primary: "#006D77",
+  primaryHover: "#006D77",
+  primaryMuted: "#006D77",
   secondary: "#ff6b4a",
   secondaryHover: "#ff8a70",
-  accent: "#8b5cf6",
-  accentHover: "#a78bfa",
-  accentMuted: "#7c3aed",
+  accent: "#006D77",
+  accentHover: "#006D77",
+  accentMuted: "#006D77",
 
   // Semantic
   success: "#10b981",
@@ -52,19 +52,19 @@ export const cssVariables = `
   --color-primary: ${colors.primary};
   --color-primary-hover: ${colors.primaryHover};
   --color-primary-muted: ${colors.primaryMuted};
-  --color-primary-subtle: rgba(16, 185, 129, 0.1);
+  --color-primary-subtle: rgba(0, 109, 119, 0.1);
   --color-secondary: ${colors.secondary};
   --color-secondary-hover: ${colors.secondaryHover};
   --color-secondary-subtle: rgba(255, 107, 74, 0.1);
   --color-accent: ${colors.accent};
   --color-accent-hover: ${colors.accentHover};
   --color-accent-muted: ${colors.accentMuted};
-  --color-accent-subtle: rgba(139, 92, 246, 0.1);
+  --color-accent-subtle: rgba(0, 109, 119, 0.1);
 
   /* Semantic */
   --color-success: ${colors.success};
   --color-success-hover: #34d399;
-  --color-success-subtle: rgba(16, 185, 129, 0.1);
+  --color-success-subtle: rgba(0, 109, 119, 0.1);
   --color-warning: ${colors.warning};
   --color-warning-hover: #fbbf24;
   --color-warning-subtle: rgba(245, 158, 11, 0.1);
@@ -103,7 +103,7 @@ export const cssVariables = `
   --btn-primary-bg-hover: ${colors.primaryMuted};
   --btn-primary-text: #ffffff;
   --btn-secondary-bg: transparent;
-  --btn-secondary-bg-hover: rgba(16, 185, 129, 0.1);
+  --btn-secondary-bg-hover: rgba(0, 109, 119, 0.1);
   --btn-secondary-text: ${colors.primary};
   --btn-secondary-border: ${colors.primary};
   --btn-disabled-bg: ${colors.dark.bgTertiary};
@@ -123,7 +123,7 @@ export const cssVariables = `
   --table-border: ${colors.dark.border};
 
   /* Badges */
-  --badge-success-bg: rgba(16, 185, 129, 0.15);
+  --badge-success-bg: rgba(0, 109, 119, 0.15);
   --badge-success-text: #34d399;
   --badge-warning-bg: rgba(245, 158, 11, 0.15);
   --badge-warning-text: #fbbf24;
@@ -145,17 +145,17 @@ export const cssVariables = `
   --scrollbar-thumb-hover: #4a4f5a;
 
   /* Primary Alpha Variants */
-  --color-primary-alpha-2: rgba(16, 185, 129, 0.02);
-  --color-primary-alpha-4: rgba(16, 185, 129, 0.04);
-  --color-primary-alpha-6: rgba(16, 185, 129, 0.06);
-  --color-primary-alpha-8: rgba(16, 185, 129, 0.08);
-  --color-primary-alpha-10: rgba(16, 185, 129, 0.1);
-  --color-primary-alpha-15: rgba(16, 185, 129, 0.15);
-  --color-primary-alpha-20: rgba(16, 185, 129, 0.2);
-  --color-primary-alpha-25: rgba(16, 185, 129, 0.25);
-  --color-primary-alpha-30: rgba(16, 185, 129, 0.3);
-  --color-primary-alpha-40: rgba(16, 185, 129, 0.4);
-  --color-primary-alpha-50: rgba(16, 185, 129, 0.5);
+  --color-primary-alpha-2: rgba(0, 109, 119, 0.02);
+  --color-primary-alpha-4: rgba(0, 109, 119, 0.04);
+  --color-primary-alpha-6: rgba(0, 109, 119, 0.06);
+  --color-primary-alpha-8: rgba(0, 109, 119, 0.08);
+  --color-primary-alpha-10: rgba(0, 109, 119, 0.1);
+  --color-primary-alpha-15: rgba(0, 109, 119, 0.15);
+  --color-primary-alpha-20: rgba(0, 109, 119, 0.2);
+  --color-primary-alpha-25: rgba(0, 109, 119, 0.25);
+  --color-primary-alpha-30: rgba(0, 109, 119, 0.3);
+  --color-primary-alpha-40: rgba(0, 109, 119, 0.4);
+  --color-primary-alpha-50: rgba(0, 109, 119, 0.5);
 
   /* Semantic Alpha Variants */
   --color-error-alpha-4: rgba(239, 68, 68, 0.04);
@@ -173,11 +173,11 @@ export const cssVariables = `
   --color-info-alpha-15: rgba(59, 130, 246, 0.15);
   --color-info-alpha-20: rgba(59, 130, 246, 0.2);
   --color-info-alpha-30: rgba(59, 130, 246, 0.3);
-  --color-accent-alpha-4: rgba(139, 92, 246, 0.04);
-  --color-accent-alpha-10: rgba(139, 92, 246, 0.1);
-  --color-accent-alpha-15: rgba(139, 92, 246, 0.15);
-  --color-accent-alpha-20: rgba(139, 92, 246, 0.2);
-  --color-accent-alpha-30: rgba(139, 92, 246, 0.3);
+  --color-accent-alpha-4: rgba(0, 109, 119, 0.04);
+  --color-accent-alpha-10: rgba(0, 109, 119, 0.1);
+  --color-accent-alpha-15: rgba(0, 109, 119, 0.15);
+  --color-accent-alpha-20: rgba(0, 109, 119, 0.2);
+  --color-accent-alpha-30: rgba(0, 109, 119, 0.3);
   --color-info-alpha-25: rgba(59, 130, 246, 0.25);
   --color-info-alpha-40: rgba(59, 130, 246, 0.4);
   --color-info-alpha-50: rgba(59, 130, 246, 0.5);
@@ -209,14 +209,14 @@ export const cssVariables = `
 
 [data-theme="light"] {
   --color-primary-hover: ${colors.primaryMuted};
-  --color-primary-subtle: rgba(16, 185, 129, 0.08);
+  --color-primary-subtle: rgba(0, 109, 119, 0.08);
   --color-secondary-hover: #e55a3a;
   --color-secondary-subtle: rgba(255, 107, 74, 0.08);
   --color-accent-hover: ${colors.accentMuted};
-  --color-accent-subtle: rgba(139, 92, 246, 0.08);
+  --color-accent-subtle: rgba(0, 109, 119, 0.08);
 
   --color-success-hover: ${colors.primaryMuted};
-  --color-success-subtle: rgba(16, 185, 129, 0.08);
+  --color-success-subtle: rgba(0, 109, 119, 0.08);
   --color-warning-hover: #d97706;
   --color-warning-subtle: rgba(245, 158, 11, 0.08);
   --color-error-hover: #dc2626;
@@ -246,7 +246,7 @@ export const cssVariables = `
   --border-secondary: ${colors.light.borderSecondary};
 
   --btn-primary-bg-hover: ${colors.primaryHover};
-  --btn-secondary-bg-hover: rgba(16, 185, 129, 0.08);
+  --btn-secondary-bg-hover: rgba(0, 109, 119, 0.08);
   --btn-disabled-bg: ${colors.light.bgTertiary};
   --btn-disabled-text: ${colors.light.textTertiary};
 
@@ -259,7 +259,7 @@ export const cssVariables = `
   --table-row-bg-hover: ${colors.light.bgTertiary};
   --table-border: ${colors.light.border};
 
-  --badge-success-bg: rgba(16, 185, 129, 0.1);
+  --badge-success-bg: rgba(0, 109, 119, 0.1);
   --badge-success-text: ${colors.primaryMuted};
   --badge-warning-bg: rgba(245, 158, 11, 0.1);
   --badge-warning-text: #d97706;
