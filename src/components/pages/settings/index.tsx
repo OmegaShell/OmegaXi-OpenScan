@@ -883,39 +883,6 @@ const Settings: React.FC = () => {
               >
                 <div className="settings-grid settings-tab-grid">
                   <div className="settings-section no-margin">
-                    <h2 className="settings-section-title">🎨 {t("appearance.title")}</h2>
-                    <p className="settings-section-description">{t("appearance.description")}</p>
-
-                    <div className="settings-item">
-                      <div>
-                        <div className="settings-item-label">
-                          {t("appearance.backgroundBlocks.label")}
-                        </div>
-                        <div className="settings-item-description">
-                          {t("appearance.backgroundBlocks.description")}
-                        </div>
-                      </div>
-                      <label className="settings-toggle">
-                        <input
-                          type="checkbox"
-                          checked={settings.showBackgroundBlocks ?? true}
-                          onChange={(e) =>
-                            updateSettings({ showBackgroundBlocks: e.target.checked })
-                          }
-                          className="settings-toggle-input"
-                        />
-                        <span
-                          className={`settings-toggle-slider ${settings.showBackgroundBlocks ? "active" : ""}`}
-                        >
-                          <span
-                            className={`settings-toggle-knob ${settings.showBackgroundBlocks ? "active" : ""}`}
-                          />
-                        </span>
-                      </label>
-                    </div>
-                  </div>
-
-                  <div className="settings-section no-margin">
                     <h2 className="settings-section-title">🌐 {t("language.title")}</h2>
                     <p className="settings-section-description">{t("language.description")}</p>
 

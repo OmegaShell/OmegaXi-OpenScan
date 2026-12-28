@@ -6,7 +6,6 @@ import { getBaseDomainUrl, getSubdomain, getSubdomainRedirect } from "./utils/su
 
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import Footer from "./components/common/Footer";
-import { IsometricBlocks } from "./components/common/IsometricBlocks";
 import NotificationDisplay from "./components/common/NotificationDisplay";
 import ValidateNetwork from "./components/common/ValidateNetwork";
 import Navbar from "./components/navbar";
@@ -23,6 +22,7 @@ import "./styles/ai-analysis.css";
 import "./styles/rpcs.css";
 import "./styles/code-highlight.css";
 import "./styles/helper-tooltip.css";
+import "./styles/omega-brand.css";
 
 import Loading from "./components/common/Loading";
 import {
@@ -59,7 +59,7 @@ import {
   LazyTxs,
   preloadAllRoutes,
 } from "./components/LazyComponents";
-import { SettingsProvider, useSettings, useTheme } from "./context/SettingsContext";
+import { SettingsProvider, useTheme } from "./context/SettingsContext";
 import { useAppReady, useOnAppReady } from "./hooks/useAppReady";
 import { useRpcAutoSync } from "./hooks/useRpcAutoSync";
 
@@ -102,7 +102,6 @@ function AppContent() {
   useOnAppReady(onAppReadyCallback);
 
   const { fullyReady } = useAppReady();
-  const { settings } = useSettings();
 
   // Preload all route chunks once the app is ready
   useEffect(() => {
@@ -117,19 +116,6 @@ function AppContent() {
         <Loading />
       ) : (
         <>
-          {/* Background animated blocks - full screen (conditionally rendered) */}
-          {settings.showBackgroundBlocks && (
-            <div className="app-background-blocks">
-              <IsometricBlocks
-                width={window.innerWidth}
-                height={window.innerHeight}
-                cubeSize={32}
-                maxCubes={80}
-                spawnInterval={100}
-              />
-            </div>
-          )}
-
           <div className="app-content">
             <Navbar />
             <NotificationDisplay />

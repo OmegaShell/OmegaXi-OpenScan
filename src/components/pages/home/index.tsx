@@ -84,23 +84,10 @@ export default function Home() {
         <p style={{textAlign:"center",margin:"0 0 16px"}}>Multi-chain Explorer · OmegaPi RPC</p>
         <HomeSearchBar networks={enabledNetworks} />
 
-        {featuredNetworks.length > 0 && (
-          <div className="network-grid network-grid-featured">
-            {featuredNetworks.map((network) => (
-              <NetworkCard key={network.networkId} network={network} showChainId={isSuperUser} />
-            ))}
-          </div>
-        )}
-
-        <div className="network-grid">
-          {[["/tron","TRON"],["/native/solana","Solana"],["/native/ton","TON"],["/native/aptos","Aptos"]].map(([url,name]) => <Link key={url} to={url!} className="network-card-link"><div className="network-card"><h3>{name}</h3><p>OmegaPi · native</p></div></Link>)}
-          {isLoading && productionNetworks.length === 0 && featuredNetworks.length === 0 ? (
-            <p className="loading-text">{t("loading")}</p>
-          ) : (
-            productionNetworks.map((network) => (
-              <NetworkCard key={network.networkId} network={network} showChainId={isSuperUser} />
-            ))
-          )}
+        <div className="network-grid omega-network-grid">
+          {featuredNetworks.map(network => <NetworkCard key={network.networkId} network={network} showChainId={isSuperUser} />)}
+          {[["/tron","TRON"],["/native/solana","Solana"],["/native/ton","TON"],["/native/aptos","Aptos"]].map(([url,name]) => <Link key={url} to={url!} className="network-card-link"><div className="network-card"><div className="network-card-header"><span className="network-card-icon omega-native-icon" aria-hidden="true">{name!.slice(0,2).toUpperCase()}</span><div className="network-card-info"><h3 className="network-card-title">{name}</h3><small>Native RPC</small></div></div></div></Link>)}
+          {isLoading && productionNetworks.length === 0 && featuredNetworks.length === 0 ? <p className="loading-text">{t("loading")}</p> : productionNetworks.map(network => <NetworkCard key={network.networkId} network={network} showChainId={isSuperUser} />)}
         </div>
 
         {testnetNetworks.length > 0 && (

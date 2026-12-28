@@ -732,8 +732,8 @@ export interface BlobSidecar {
  * Default user settings
  */
 export const DEFAULT_SETTINGS: UserSettings = {
-  theme: "dark",
-  showBackgroundBlocks: true,
+  theme: "light",
+  showBackgroundBlocks: false,
   rpcStrategy: "fallback",
   maxParallelRequests: 3,
   apiKeys: {},
