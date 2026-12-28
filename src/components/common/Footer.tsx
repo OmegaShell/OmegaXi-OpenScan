@@ -35,8 +35,8 @@ const Footer: React.FC<FooterProps> = ({ className = "" }) => {
     <footer className={`app-footer ${isSuperUser ? "super-user-active" : ""} ${className}`}>
       <div className="footer-content">
         <div className="footer-left">
-          <span>OmegaXi · OpenScan MIT source © 2025 OpenScan</span>
-          <a className="footer-link" href="/xi/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+          <span>Ω.Ξ OmegaXi</span>
+          <a className="footer-link" href="/xi/LICENSE" target="_blank" rel="noopener noreferrer">OpenScan · MIT © 2025</a>
           <a className="footer-link" href="/">OmegaShell</a>
           <a className="footer-link" href="/pi/">OmegaPi</a>
           <a className="footer-link" href="/psi/">OmegaPsi</a>

@@ -34,6 +34,10 @@ export const SettingsProvider = React.memo<SettingsProviderProps>(({ children })
         // Merge with defaults to ensure all fields are present
         loaded = { ...DEFAULT_SETTINGS, ...parsed };
       }
+      if (localStorage.getItem("omegaXi_day_default_v1") !== "1") {
+        loaded = { ...loaded, theme: "light" };
+        localStorage.setItem("omegaXi_day_default_v1", "1");
+      }
     } catch (error) {
       logger.warn("Failed to load settings from localStorage:", error);
     }

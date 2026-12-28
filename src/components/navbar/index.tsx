@@ -25,7 +25,8 @@ const Navbar = () => {
     pathSegments.length >= 1 &&
     (pathSegments.length === 1 || // Network home page (e.g., /btc, /1)
       (pathSegments[1] && ["blocks", "block", "txs", "tx", "address"].includes(pathSegments[1])));
-  const shouldShowSearch = networkId && isOnNetworkPage;
+  const isDashboard = pathSegments.length === 1 || pathSegments[0] === "native";
+  const shouldShowSearch = networkId && isOnNetworkPage && !isDashboard;
 
   // Close mobile menu on route change
   // biome-ignore lint/correctness/useExhaustiveDependencies: intentionally re-run on pathname change
@@ -130,7 +131,7 @@ const Navbar = () => {
 
           {/* Right side - Icons and hamburger */}
           <div className="navbar-right">
-            <NetworkBlockIndicator />
+            {!isDashboard && <NetworkBlockIndicator />}
             <BuildWarningIcon />
 
             {/* Desktop icons - hidden on mobile */}

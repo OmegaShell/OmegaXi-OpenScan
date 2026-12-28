@@ -101,19 +101,20 @@ export default function NavbarLogo() {
     setIsDropdownOpen(false);
   }, [currentNetwork, navigate]);
 
-  // If not on a network page, show the regular OpenScan cube
+  const selectedNetwork=pathSegments[0]==="native"? "native/"+(pathSegments[1]??""):pathSegments[0]??"";
+  const brand=<div className="omega-brand-group"><Link to="/" className="omega-brand-link" title="OmegaXi"><OpenScanCube/><span>OmegaXi</span></Link>
+  <select className="omega-network-select" aria-label="Select blockchain" value={["1","tron","919193","56","137","42161","10","43114","7686600","7686601","native/solana","native/ton","native/aptos"].includes(selectedNetwork)?selectedNetwork:""} onChange={e=>navigate(e.target.value?"/"+e.target.value:"/")}><option value="">Networks</option>{Object.entries({"1":"Ethereum","tron":"TRON","919193":"RAAKH","56":"BNB","137":"Polygon","42161":"Arbitrum","10":"Optimism","43114":"Avalanche","7686600":"Tokenomist","7686601":"Tokenomist Testnet","native/solana":"Solana","native/ton":"TON","native/aptos":"Aptos"}).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></div>;
+  // Show product brand and network selector on every route.
   if (!currentNetwork) {
     return (
-      <Link to="/" className="home-cube-link" title="Home">
-        <OpenScanCube />
-      </Link>
+      brand
     );
   }
 
   // On a network page - show network icon with dropdown
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: container for hover dropdown
-    <div
+    <div className="omega-brand-group">{brand}<div
       className="navbar-logo-container"
       ref={dropdownRef}
       onMouseEnter={() => setIsDropdownOpen(true)}
@@ -194,6 +195,6 @@ export default function NavbarLogo() {
           </button>
         </div>
       )}
-    </div>
+    </div></div>
   );
 }
