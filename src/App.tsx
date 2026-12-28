@@ -9,6 +9,7 @@ import Footer from "./components/common/Footer";
 import NotificationDisplay from "./components/common/NotificationDisplay";
 import ValidateNetwork from "./components/common/ValidateNetwork";
 import Navbar from "./components/navbar";
+import MarketPage from "./components/pages/omega/OmegaInsights";
 import NativeExplorer from "./components/pages/omega/NativeExplorer";
 import "./styles/base.css";
 import "./styles/styles.css";
@@ -123,6 +124,8 @@ function AppContent() {
             <Routes>
               <Route path="/" element={<LazyHome />} />
               <Route path="search" element={<LazySearch />} />
+              <Route path="market" element={<MarketPage />} />
+              <Route path="graph" element={<NativeExplorer tron graphOnly />} />
               <Route path="tron" element={<NativeExplorer tron />} />
               <Route path="native/:network" element={<NativeExplorer />} />
               <Route path="settings" element={<LazySettings />} />

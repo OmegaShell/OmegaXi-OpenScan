@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { L,networkDisplayName } from "../../../i18n";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import type { NetworkConfig } from "../../../config/networks";
@@ -6,6 +7,7 @@ import { useNetworks } from "../../../context/AppContext";
 import { useSettings } from "../../../context/SettingsContext";
 import { getChainIdFromNetwork } from "../../../utils/networkResolver";
 import NetworkIcon from "../../common/NetworkIcon";
+import { MarketPanel } from "../omega/OmegaInsights";
 import HomeSearchBar from "./HomeSearchBar";
 
 interface NetworkCardProps {
@@ -29,7 +31,7 @@ const NetworkCard: React.FC<NetworkCardProps> = ({ network, showChainId = false 
           </div>
           <div className="network-card-info">
             <div className="network-card-title-row">
-              <h3 className="network-card-title">{network.name}</h3>
+              <h3 className="network-card-title">{networkDisplayName(network.name)}</h3>
               
             </div>
             {showChainId && chainId !== undefined && (
@@ -81,12 +83,12 @@ export default function Home() {
       <div className="home-content page-card">
         <h1 className="home-title">Ω.Ξ · OmegaXi</h1>
 
-        <p style={{textAlign:"center",margin:"0 0 16px"}}>Multi-chain Explorer · OmegaPi RPC</p>
+        <p style={{textAlign:"center",margin:"0 0 16px"}}>{L("مرورگر چندشبکه‌ای · OmegaPi RPC","Multi-chain Explorer · OmegaPi RPC")}</p>
         <HomeSearchBar networks={enabledNetworks} />
 
         <div className="network-grid omega-network-grid">
           {featuredNetworks.map(network => <NetworkCard key={network.networkId} network={network} showChainId={isSuperUser} />)}
-          {[["/tron","TRON"],["/native/solana","Solana"],["/native/ton","TON"],["/native/aptos","Aptos"]].map(([url,name]) => <Link key={url} to={url!} className="network-card-link"><div className="network-card"><div className="network-card-header"><span className="network-card-icon omega-native-icon" aria-hidden="true">{name!.slice(0,2).toUpperCase()}</span><div className="network-card-info"><h3 className="network-card-title">{name}</h3><small>Native RPC</small></div></div></div></Link>)}
+          {[["/tron","Tron"],["/native/solana","Solana"],["/native/ton","TON"],["/native/aptos","Aptos"]].map(([url,name]) => <Link key={url} to={url!} className="network-card-link"><div className="network-card"><div className="network-card-header"><span className="network-card-icon omega-native-icon" aria-hidden="true">{name!.slice(0,2).toUpperCase()}</span><div className="network-card-info"><h3 className="network-card-title">{networkDisplayName(name!)}</h3><small>{L("RPC بومی","Native RPC")}</small></div></div></div></Link>)}
           {isLoading && productionNetworks.length === 0 && featuredNetworks.length === 0 ? <p className="loading-text">{t("loading")}</p> : productionNetworks.map(network => <NetworkCard key={network.networkId} network={network} showChainId={isSuperUser} />)}
         </div>
 
@@ -114,6 +116,7 @@ export default function Home() {
             </div>
           </>
         )}
+        <MarketPanel compact/>
       </div>
     </div>
   );

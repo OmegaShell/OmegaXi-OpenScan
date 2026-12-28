@@ -1,3 +1,4 @@
+import { L,networkDisplayName } from "../../../../i18n";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import { useNetwork } from "../../../../context/AppContext";
@@ -9,6 +10,7 @@ import DashboardStats from "./DashboardStats";
 import LatestBlocksTable from "./LatestBlocksTable";
 import LatestTransactionsTable from "./LatestTransactionsTable";
 import ProfileDisplay from "./NetworkProfileDisplay";
+import { ActivityChart } from "../../omega/OmegaInsights";
 import DashboardShell from "./DashboardShell";
 
 export default function Network() {
@@ -34,5 +36,5 @@ export default function Network() {
   const age = Number.isFinite(headSeconds) ? Math.max(0, Math.round(Date.now()/1000-headSeconds)) : null;
   const stale = age !== null && age > 120;
 
-  return <DashboardShell title={networkName} description={networkConfig?.description} search={<SearchBox/>} status={<>{dashboard.error&&<p className="error-text-center">{t("errorLoadingData",{error:dashboard.error})}</p>}<p role="status" className="omega-network-status" data-stale={stale}>Source: OmegaPi RPC · {age===null?"Head timestamp unavailable":`Head age: ${age.toLocaleString()} s${stale?" · STALE — historical data, not live":""}`}</p></>} stats={<DashboardStats price={dashboard.price} gasPrice={dashboard.gasPrice} gasPrices={dashboard.gasPrices} blockNumber={dashboard.blockNumber} currency={currency} loading={dashboard.loading&&dashboard.latestBlocks.length===0} networkId={chainId}/>} blocks={<LatestBlocksTable blocks={dashboard.latestBlocks} networkId={chainId} loading={dashboard.loading&&dashboard.latestBlocks.length===0} currency={currency}/>} transactions={<LatestTransactionsTable transactions={dashboard.latestTransactions} networkId={chainId} currency={currency} loading={dashboard.loading&&dashboard.latestTransactions.length===0}/>}><ProfileDisplay network={networkConfig}/></DashboardShell>;
+  return <DashboardShell title={networkDisplayName(networkName)} description={networkConfig?.description} search={<SearchBox/>} status={<>{dashboard.error&&<p className="error-text-center">{t("errorLoadingData",{error:dashboard.error})}</p>}<p role="status" className="omega-network-status" data-stale={stale}>{L("منبع: OmegaPi RPC","Source: OmegaPi RPC")} · {age===null?L("زمان آخرین بلاک در دسترس نیست","Head timestamp unavailable"):L("سن آخرین بلاک: ","Head age: ")+age.toLocaleString()+L(" ثانیه"," s")+(stale?L(" · داده قدیمی (غیرزنده)"," · STALE — historical data, not live"):"")}</p></>} activity={<ActivityChart blocks={dashboard.latestBlocks.map(b=>({number:Number(b.number),count:Array.isArray(b.transactions)?b.transactions.length:null,timestamp:Number(b.timestamp)}))}/>} stats={<DashboardStats price={dashboard.price} gasPrice={dashboard.gasPrice} gasPrices={dashboard.gasPrices} blockNumber={dashboard.blockNumber} currency={currency} loading={dashboard.loading&&dashboard.latestBlocks.length===0} networkId={chainId}/>} blocks={<LatestBlocksTable blocks={dashboard.latestBlocks} networkId={chainId} loading={dashboard.loading&&dashboard.latestBlocks.length===0} currency={currency}/>} transactions={<LatestTransactionsTable transactions={dashboard.latestTransactions} networkId={chainId} currency={currency} loading={dashboard.loading&&dashboard.latestTransactions.length===0}/>}><ProfileDisplay network={networkConfig}/></DashboardShell>;
 }

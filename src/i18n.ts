@@ -2,6 +2,13 @@ import i18n from "i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
 
+import faCommon from "./locales/fa/common.json";
+import faHome from "./locales/fa/home.json";
+import faNetwork from "./locales/fa/network.json";
+import faBlock from "./locales/fa/block.json";
+import faTransaction from "./locales/fa/transaction.json";
+import faAddress from "./locales/fa/address.json";
+
 import enAddress from "./locales/en/address.json";
 import enBlock from "./locales/en/block.json";
 import enCommon from "./locales/en/common.json";
@@ -66,6 +73,7 @@ import ptBRTooltips from "./locales/pt-BR/tooltips.json";
 
 export const SUPPORTED_LANGUAGES = [
   { code: "en", name: "English" },
+  { code: "fa", name: "فارسی" },
   { code: "es", name: "Español" },
   { code: "zh", name: "简体中文" },
   { code: "ja", name: "日本語" },
@@ -77,6 +85,7 @@ i18n
   .use(initReactI18next)
   .init({
     resources: {
+      fa: {common:faCommon,home:faHome,network:faNetwork,block:faBlock,transaction:faTransaction,address:faAddress},
       en: {
         common: enCommon,
         home: enHome,
@@ -170,4 +179,11 @@ i18n
     },
   });
 
+function setDocumentLanguage(language:string) {
+ const fa=language.startsWith("fa");document.documentElement.lang=fa?"fa":language;document.documentElement.dir=fa?"rtl":"ltr";
+}
+i18n.on("languageChanged",setDocumentLanguage);
+setDocumentLanguage(i18n.language||"en");
+export function L(fa:string,en:string){return (i18n.resolvedLanguage||i18n.language||"en").startsWith("fa")?fa:en;}
+export function networkDisplayName(name:string){const dict:Record<string,string>={"Ethereum Mainnet":"اتریوم شبکه اصلی","Ethereum":"اتریوم","Tron Mainnet":"ترون شبکه اصلی","Tron":"ترون","BNB Smart Chain":"شبکه BNB","Polygon Mainnet":"پالیگان شبکه اصلی","Polygon":"پالیگان","Arbitrum One":"آربیتروم وان","Optimism":"اپتیمیسم","OP Mainnet":"اپتیمیسم شبکه اصلی","Avalanche C-Chain":"آوالانچ C-Chain","RAAKH Testnet (KHAS)":"راخ آزمایشی (KHAS)","RAAKH":"راخ","Tokenomist Mainnet":"توکنومیست شبکه اصلی","Tokenomist Testnet":"توکنومیست آزمایشی","Solana":"سولانا","TON":"تون","Aptos":"آپتوس"};return L(dict[name]||name,name);}
 export default i18n;

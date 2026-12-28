@@ -1,4 +1,5 @@
 import type React from "react";
+import { L } from "../../../../i18n";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import type { Block } from "../../../../types";
@@ -29,18 +30,18 @@ function formatTimeAgo(timestamp: string): string {
     const diffSeconds = Math.max(0, Math.floor(diffMs / 1000));
 
     if (diffSeconds < 60) {
-      return `${diffSeconds}s ago`;
+      return L(`${diffSeconds} ثانیه پیش`,`${diffSeconds}s ago`);
     }
     if (diffSeconds < 3600) {
       const mins = Math.floor(diffSeconds / 60);
-      return `${mins}m ago`;
+      return L(`${mins} دقیقه پیش`,`${mins}m ago`);
     }
     if (diffSeconds < 86400) {
       const hours = Math.floor(diffSeconds / 3600);
-      return `${hours}h ago`;
+      return L(`${hours} ساعت پیش`,`${hours}h ago`);
     }
     const days = Math.floor(diffSeconds / 86400);
-    return `${days}d ago`;
+    return L(`${days} روز پیش`,`${days}d ago`);
   } catch {
     return "—";
   }

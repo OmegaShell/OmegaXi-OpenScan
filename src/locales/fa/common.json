@@ -1,0 +1,112 @@
+{
+  "nav": {
+    "searchPlaceholderDesktop": "جست‌وجوی آدرس / هش تراکنش / بلاک / ENS",
+    "searchPlaceholderMobile": "جست‌وجوی آدرس، تراکنش، بلاک، ENS…",
+    "searchAriaLabel": "جست‌وجو",
+    "searchTitle": "جست‌وجو",
+    "switchToLightMode": "تغییر به حالت روز",
+    "switchToDarkMode": "تغییر به حالت شب",
+    "lightModeTitle": "حالت روز",
+    "darkModeTitle": "حالت شب",
+    "settingsAriaLabel": "تنظیمات",
+    "settingsTitle": "تنظیمات",
+    "openMenuAriaLabel": "بازکردن منو",
+    "closeMenuAriaLabel": "بستن منو",
+    "blocksMobile": "بلاک‌ها",
+    "transactionsMobile": "تراکنش‌ها",
+    "home": "خانه",
+    "lightMode": "حالت روز",
+    "darkMode": "حالت شب",
+    "githubTitle": "مشاهده در گیت‌هاب",
+    "xTwitterTitle": "دنبال‌کردن در X",
+    "xTwitterLabel": "X (Twitter)",
+    "githubLabel": "GitHub",
+    "close": "بستن",
+    "dismissError": "بستن پیام خطا",
+    "disableSuperUser": "غیرفعال‌کردن حالت پیشرفته",
+    "enableSuperUser": "فعال‌کردن حالت پیشرفته",
+    "mempool": "حافظه تراکنش‌ها",
+    "txs": "تراکنش‌ها",
+    "superUserBadge": "کاربر پیشرفته",
+    "tooltipsBeginner": "راهنما: مقدماتی",
+    "tooltipsIntermediate": "راهنما: متوسط",
+    "tooltipsAdvanced": "راهنما: پیشرفته",
+    "tooltipsSwitched": "سطح راهنما به {{level}} تغییر کرد",
+    "tooltipsLevelBeginner": "مقدماتی",
+    "tooltipsLevelIntermediate": "متوسط",
+    "tooltipsLevelAdvanced": "پیشرفته"
+  },
+  "footer": {
+    "about": "درباره",
+    "subscribe": "اشتراک",
+    "contact": "ارتباط",
+    "supporters": "حامیان",
+    "reportBug": "گزارش خطا",
+    "reportBugTitle": "گزارش خطا",
+    "viewCommitTitle": "مشاهده کامیت {{hash}} در گیت‌هاب",
+    "versionLabel": "v{{version}} {{hash}}",
+    "githubTitle": "مشاهده در گیت‌هاب",
+    "xTitle": "دنبال‌کردن در X"
+  },
+  "errors": {
+    "somethingWentWrong": "خطایی رخ داد",
+    "errorMessage": "خطای غیرمنتظره‌ای در برنامه رخ داده است.",
+    "reloadPage": "بارگذاری دوباره",
+    "goHome": "صفحه اصلی",
+    "errorDetailsSummary": "جزئیات خطا (حالت توسعه)",
+    "errorLabel": "خطا:",
+    "componentStackLabel": "پشته مؤلفه:",
+    "networkNotFound": "شبکه پیدا نشد",
+    "networkNotFoundMessage": "شبکه «{{network}}» شناخته نشد. نشانی را بررسی یا شبکه معتبر انتخاب کنید.",
+    "viewNetworks": "مشاهده شبکه‌ها"
+  },
+  "notifications": {
+    "closeAriaLabel": "بستن اعلان"
+  },
+  "searchBox": {
+    "placeholder": "جست‌وجوی آدرس / هش تراکنش / بلاک / ENS",
+    "ariaLabel": "جست‌وجو",
+    "title": "جست‌وجو"
+  },
+  "search": {
+    "title": "جست‌وجو",
+    "resultsTitle": "نتایج جست‌وجو",
+    "noQuery": "عبارت جست‌وجو وارد نشده",
+    "invalidQuery": "جست‌وجوی نامعتبر. آدرس، هش تراکنش، شماره بلاک یا نام ENS را وارد کنید.",
+    "invalidBadge": "نامعتبر",
+    "ensInfo": "نام ENS به آدرس شبکه اصلی اتریوم تبدیل می‌شود.",
+    "in": "در",
+    "badgeAddress": "آدرس",
+    "badgeTxHash": "هش تراکنش",
+    "badgeBlock": "بلاک",
+    "badgeEns": "ENS",
+    "badgeUnknown": "نامعلوم",
+    "noQueryHelp": "آدرس، هش تراکنش، شماره بلاک یا نام ENS را جست‌وجو کنید.",
+    "goHome": "صفحه اصلی"
+  },
+  "wallet": {
+    "connectWallet": "اتصال کیف پول",
+    "wrongNetwork": "شبکه نامعتبر",
+    "chainIcon": "نماد شبکه"
+  },
+  "rpcIndicator": {
+    "clickToSeeDetails": "مشاهده جزئیات ارائه‌دهنده RPC",
+    "inconsistentResponses": "پاسخ‌های ناسازگار",
+    "rpcProviders": "ارائه‌دهندگان RPC",
+    "strategy": "راهبرد: {{strategy}}",
+    "succeededOnAttempt": "موفق در تلاش شماره {{count}}",
+    "fastestResponseWins": "سریع‌ترین پاسخ انتخاب می‌شود؛ همه زمان‌ها نمایش داده می‌شوند.",
+    "responsesDiffer": "پاسخ ارائه‌دهندگان متفاوت است",
+    "selected": "انتخاب‌شده",
+    "winner": "برنده",
+    "fallbackNote": "حالت جایگزین؛ ارائه‌دهندگان به‌ترتیب بررسی می‌شوند.",
+    "raceNote": "حالت رقابتی؛ نخستین پاسخ موفق انتخاب می‌شود."
+  },
+  "extraData": {
+    "showDecoded": "نمایش رمزگشایی‌شده",
+    "showRawHex": "نمایش هگز خام"
+  },
+  "buildWarning": {
+    "notProductionBuild": "این نسخه تأیید تولید ندارد"
+  }
+}

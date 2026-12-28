@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useNetworks } from "../../context/AppContext";
 import { getBaseDomainUrl, getSubdomain, getSubdomainRedirect } from "../../utils/subdomainUtils";
 import { getNetworkUrlPath, isBitcoinNetwork, resolveNetwork } from "../../utils/networkResolver";
+import { L } from "../../i18n";
 import NetworkIcon from "../common/NetworkIcon";
 
 // OpenScan cube SVG component
@@ -103,7 +104,7 @@ export default function NavbarLogo() {
 
   const selectedNetwork=pathSegments[0]==="native"? "native/"+(pathSegments[1]??""):pathSegments[0]??"";
   const brand=<div className="omega-brand-group"><Link to="/" className="omega-brand-link" title="OmegaXi"><OpenScanCube/><span>OmegaXi</span></Link>
-  <select className="omega-network-select" aria-label="Select blockchain" value={["1","tron","919193","56","137","42161","10","43114","7686600","7686601","native/solana","native/ton","native/aptos"].includes(selectedNetwork)?selectedNetwork:""} onChange={e=>navigate(e.target.value?"/"+e.target.value:"/")}><option value="">Networks</option>{Object.entries({"1":"Ethereum","tron":"TRON","919193":"RAAKH","56":"BNB","137":"Polygon","42161":"Arbitrum","10":"Optimism","43114":"Avalanche","7686600":"Tokenomist","7686601":"Tokenomist Testnet","native/solana":"Solana","native/ton":"TON","native/aptos":"Aptos"}).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></div>;
+  <select className="omega-network-select" aria-label={L("انتخاب شبکه","Select blockchain")} value={["1","tron","919193","56","137","42161","10","43114","7686600","7686601","native/solana","native/ton","native/aptos"].includes(selectedNetwork)?selectedNetwork:""} onChange={e=>navigate(e.target.value?"/"+e.target.value:"/")}><option value="">{L("شبکه‌ها","Networks")}</option>{Object.entries({"1":"Ethereum","tron":"Tron","919193":"RAAKH","56":"BNB","137":"Polygon","42161":"Arbitrum","10":"Optimism","43114":"Avalanche","7686600":"Tokenomist","7686601":"Tokenomist Testnet","native/solana":"Solana","native/ton":"TON","native/aptos":"Aptos"}).map(([value,label])=><option key={value} value={value}>{L(({Ethereum:"اتریوم",Tron:"ترون",RAAKH:"راخ",BNB:"BNB",Polygon:"پالیگان",Arbitrum:"آربیتروم",Optimism:"اپتیمیسم",Avalanche:"آوالانچ",Tokenomist:"توکنومیست",Solana:"سولانا",TON:"تون",Aptos:"آپتوس"} as Record<string,string>)[label]||label,label)}</option>)}</select></div>;
   // Show product brand and network selector on every route.
   if (!currentNetwork) {
     return (

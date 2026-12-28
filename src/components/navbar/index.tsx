@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link,useLocation, useNavigate } from "react-router-dom";
 import { useSettings } from "../../context/SettingsContext";
 import { useNotify } from "../../hooks/useNotify";
 import { useSearch } from "../../hooks/useSearch";
@@ -9,7 +9,7 @@ import { NetworkBlockIndicator } from "./NetworkBlockIndicator";
 import BuildWarningIcon from "./BuildWarningIcon";
 
 const Navbar = () => {
-  const { t } = useTranslation();
+  const { t,i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const { searchTerm, setSearchTerm, isResolving, error, clearError, handleSearch, networkId } =
@@ -26,6 +26,9 @@ const Navbar = () => {
     (pathSegments.length === 1 || // Network home page (e.g., /btc, /1)
       (pathSegments[1] && ["blocks", "block", "txs", "tx", "address"].includes(pathSegments[1])));
   const isDashboard = pathSegments.length === 1 || pathSegments[0] === "native";
+  const fa=(i18n.resolvedLanguage||i18n.language||"en").startsWith("fa");
+  const graphCandidate=pathSegments[0]==="native"?"native/"+(pathSegments[1]||""):pathSegments[0]==="graph"?(new URLSearchParams(location.search).get("network")||"tron"):pathSegments[0]||"tron";
+  const graphNetwork=["1","tron","919193","56","137","42161","10","43114","7686600","7686601","native/solana","native/ton","native/aptos"].includes(graphCandidate)?graphCandidate:"tron";
   const shouldShowSearch = networkId && isOnNetworkPage && !isDashboard;
 
   // Close mobile menu on route change
@@ -86,6 +89,7 @@ const Navbar = () => {
           {/* Left side - Logo and Search */}
           <div className="navbar-left">
             <NavbarLogo />
+            <div className="omega-section-nav"><Link to={"/graph?network="+encodeURIComponent(graphNetwork)}>{fa?"گراف":"Graph"}</Link><Link to="/market">{fa?"بازار":"Markets"}</Link></div>
             {/* Search Box - hidden on mobile */}
             {shouldShowSearch && (
               <form onSubmit={handleSearch} className="search-form hide-mobile">
@@ -131,6 +135,7 @@ const Navbar = () => {
 
           {/* Right side - Icons and hamburger */}
           <div className="navbar-right">
+            <select className="omega-language-select" aria-label={fa?"زبان":"Language"} value={fa?"fa":"en"} onChange={e=>void i18n.changeLanguage(e.target.value)}><option value="fa" lang="fa">فارسی</option><option value="en" lang="en">English</option></select>
             {!isDashboard && <NetworkBlockIndicator />}
             <BuildWarningIcon />
 

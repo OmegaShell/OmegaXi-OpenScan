@@ -10,6 +10,8 @@ import type { DataWithMetadata, Transaction } from "../../../../types";
 import { logger } from "../../../../utils/logger";
 import Breadcrumb from "../../../common/Breadcrumb";
 import LoaderWithTimeout from "../../../common/LoaderWithTimeout";
+import { TransactionFlow,extractEvmFlow } from "../../omega/TransactionFlow";
+import { L } from "../../../../i18n";
 import TransactionDisplay from "./TransactionDisplay";
 
 export default function Tx() {
@@ -128,13 +130,14 @@ export default function Tx() {
     <div className="container-wide">
       <Breadcrumb
         items={[
-          { label: "Home", to: "/" },
+          { label: L("خانه","Home"), to: "/" },
           { label: networkLabel, to: `/${networkId}` },
-          { label: "Transactions", to: `/${networkId}/txs` },
+          { label: L("تراکنش‌ها","Transactions"), to: `/${networkId}/txs` },
           { label: truncatedHash },
         ]}
       />
       {transaction ? (
+        <><TransactionFlow key={transaction.hash} edges={extractEvmFlow(transaction,networkConfig?.currency||"")} networkId={networkId} source="Ω.Π RPC · Receipt"/>
         <TransactionDisplay
           transaction={transaction}
           networkId={networkId}
@@ -143,7 +146,7 @@ export default function Tx() {
           metadata={transactionResult?.metadata}
           selectedProvider={selectedProvider}
           onProviderSelect={setSelectedProvider}
-        />
+        /></>
       ) : (
         <div className="block-display-card">
           <div className="block-display-header">

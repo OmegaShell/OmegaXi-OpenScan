@@ -1,4 +1,5 @@
 import type React from "react";
+import { L } from "../../../../i18n";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import type { Transaction } from "../../../../types";
@@ -29,7 +30,7 @@ function formatValue(value: string, currency: string): string {
     if (eth < 1) return `${eth.toFixed(4)} ${currency}`;
     return `${eth.toFixed(2)} ${currency}`;
   } catch {
-    return `0 ${currency}`;
+    return "—";
   }
 }
 
@@ -91,7 +92,7 @@ const LatestTransactionsTable: React.FC<LatestTransactionsTableProps> = ({
           ))}
         </div>
       ) : transactions.length === 0 ? (
-        <div className="dashboard-table-empty">{networkId === 919193 ? "No transactions returned in the latest block" : "No transactions returned from the sampled blocks"}</div>
+        <div className="dashboard-table-empty">{networkId === 919193 ? L("آخرین بلاک تراکنشی برنگرداند","No transactions returned in the latest block") : L("بلاک‌های نمونه تراکنشی برنگرداندند","No transactions returned from the sampled blocks")}</div>
       ) : (
         <div className="dashboard-table-compact">
           {transactions.map((tx) => (
