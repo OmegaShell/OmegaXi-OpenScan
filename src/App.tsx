@@ -10,6 +10,7 @@ import { IsometricBlocks } from "./components/common/IsometricBlocks";
 import NotificationDisplay from "./components/common/NotificationDisplay";
 import ValidateNetwork from "./components/common/ValidateNetwork";
 import Navbar from "./components/navbar";
+import NativeExplorer from "./components/pages/omega/NativeExplorer";
 import "./styles/base.css";
 import "./styles/styles.css";
 import "./styles/layouts.css";
@@ -136,6 +137,8 @@ function AppContent() {
             <Routes>
               <Route path="/" element={<LazyHome />} />
               <Route path="search" element={<LazySearch />} />
+              <Route path="tron" element={<NativeExplorer tron />} />
+              <Route path="native/:network" element={<NativeExplorer />} />
               <Route path="settings" element={<LazySettings />} />
               <Route path="devtools" element={<Navigate to="/" replace />} />
               <Route path="rpcs" element={<Navigate to="/" replace />} />

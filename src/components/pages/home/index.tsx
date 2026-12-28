@@ -51,7 +51,7 @@ export default function Home() {
   const { t } = useTranslation("home");
   const { enabledNetworks, isLoading } = useNetworks();
   const { isSuperUser } = useSettings();
-  const [showTestnets, setShowTestnets] = useState(false);
+  const [showTestnets, setShowTestnets] = useState(true);
 
   const { featuredNetworks, productionNetworks, testnetNetworks } = useMemo(() => {
     const isDevelopment = import.meta.env.OPENSCAN_ENVIRONMENT === "development";
@@ -95,6 +95,7 @@ export default function Home() {
         )}
 
         <div className="network-grid">
+          {[["/tron","TRON"],["/native/solana","Solana"],["/native/ton","TON"],["/native/aptos","Aptos"]].map(([url,name]) => <Link key={url} to={url!} className="network-card-link"><div className="network-card"><h3>{name}</h3><p>OmegaPi · native</p></div></Link>)}
           {isLoading && productionNetworks.length === 0 && featuredNetworks.length === 0 ? (
             <p className="loading-text">{t("loading")}</p>
           ) : (
@@ -104,7 +105,7 @@ export default function Home() {
           )}
         </div>
 
-        {isSuperUser && testnetNetworks.length > 0 && (
+        {testnetNetworks.length > 0 && (
           <>
             {showTestnets && (
               <div className="network-grid testnet-grid">
