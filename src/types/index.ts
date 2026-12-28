@@ -13,7 +13,7 @@ export type NetworkType = "evm" | "bitcoin" | "solana";
  * Extends the connector library's SupportedChainId with testnet chain IDs
  * that reuse their L1 family's client (not yet registered in network-connectors).
  */
-export type AppChainId = SupportedChainId | 43113 | 421614 | 11155420 | 84532 | 80002;
+export type AppChainId = SupportedChainId | 43113 | 421614 | 11155420 | 84532 | 80002 | 919193 | 7686600 | 7686601;
 
 // ==================== CORE DOMAIN TYPES ====================
 

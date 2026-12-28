@@ -38,6 +38,9 @@ const EVM_TESTNET_CLIENTS: Record<number, (config: EVMClientConfig) => EVMTestne
   84532: (config) => new BaseClient(config),
   80002: (config) => new PolygonClient(config),
   43113: (config) => new EthereumClient(config),
+  919193: (config) => new EthereumClient(config),
+  7686600: (config) => new EthereumClient(config),
+  7686601: (config) => new EthereumClient(config),
 };
 
 /**

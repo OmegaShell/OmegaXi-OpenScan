@@ -1,3 +1,4 @@
+import { OMEGA_PI_RPC } from "../config/omegaPi";
 import { OPENSCAN_WORKER_URL, isWorkerProxyUrl } from "../config/workerConfig";
 import { type MetadataRpcEndpoint, METADATA_VERSION } from "../services/MetadataService";
 import type { RpcUrlsContextType } from "../types";
@@ -213,40 +214,7 @@ export { isWorkerProxyUrl };
 export function getEffectiveRpcUrls(options?: {
   excludeWorkerProxy?: boolean;
 }): RpcUrlsContextType {
-  // Merge metadata and builtin worker URLs per-network (concatenate arrays, deduplicate)
-  const metadataDefaults = getDefaultRpcEndpoints();
-  const allNetworkIds = new Set([
-    ...Object.keys(metadataDefaults),
-    ...Object.keys(BUILTIN_RPC_DEFAULTS),
-  ]);
-  const defaults: RpcUrlsContextType = {};
-  for (const networkId of allNetworkIds) {
-    const metadataUrls = metadataDefaults[networkId] ?? [];
-    const builtinUrls = BUILTIN_RPC_DEFAULTS[networkId] ?? [];
-    defaults[networkId] = [...new Set([...metadataUrls, ...builtinUrls])];
-  }
-  const stored = loadRpcUrlsFromStorage();
-
-  const merged: RpcUrlsContextType = { ...defaults };
-  if (stored) {
-    for (const k of Object.keys(stored)) {
-      const val = stored[k];
-      if (!val || !Array.isArray(val) || val.length === 0) continue;
-      // Merge stored URLs with defaults so builtin worker URLs are always present
-      const defaultUrls = defaults[k] ?? [];
-      merged[k] = [...new Set([...val, ...defaultUrls])];
-    }
-  }
-
-  if (options?.excludeWorkerProxy) {
-    const filtered: RpcUrlsContextType = {};
-    for (const [networkId, urls] of Object.entries(merged)) {
-      filtered[networkId] = urls.filter((url) => !isWorkerProxyUrl(url));
-    }
-    return filtered;
-  }
-
-  return merged;
+  return Object.fromEntries(Object.entries(OMEGA_PI_RPC).map(([k,urls])=>[k,[...urls]]));
 }
 
 export { STORAGE_KEY };

@@ -46,6 +46,9 @@ export class AdapterFactory {
       case 11155111:
       case 43114:
       case 43113:
+      case 919193:
+      case 7686600:
+      case 7686601:
         return new EVMAdapter(networkId, client as unknown as EthereumClient);
       case 31337:
         return new HardhatAdapter(client as HardhatClient);

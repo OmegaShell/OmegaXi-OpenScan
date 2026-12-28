@@ -37,35 +37,6 @@
     },
     {
       "type": "evm",
-      "networkId": "eip155:8453",
-      "slug": "base",
-      "name": "Base",
-      "shortName": "Base",
-      "description": "Ethereum Layer 2 built on the OP Stack by Coinbase",
-      "currency": "ETH",
-      "color": "#0052FF",
-      "isTestnet": false,
-      "logo": "assets/networks/8453.svg",
-      "links": [
-        {
-          "name": "Website",
-          "url": "https://base.org",
-          "description": "Official Base website"
-        },
-        {
-          "name": "Bridge",
-          "url": "https://bridge.base.org",
-          "description": "Bridge assets to Base"
-        },
-        {
-          "name": "Docs",
-          "url": "https://docs.base.org",
-          "description": "Developer documentation"
-        }
-      ]
-    },
-    {
-      "type": "evm",
       "networkId": "eip155:42161",
       "slug": "arb",
       "name": "Arbitrum One",
@@ -216,314 +187,33 @@
     },
     {
       "type": "evm",
-      "networkId": "eip155:11155111",
-      "slug": "sepolia",
-      "name": "Ethereum Sepolia",
-      "shortName": "Sepolia",
-      "description": "Ethereum testnet for developers",
-      "currency": "ETH",
-      "color": "#CFB5F0",
-      "isTestnet": true,
-      "logo": "assets/networks/11155111.svg",
-      "links": [
-        {
-          "name": "Faucet",
-          "url": "https://sepoliafaucet.com",
-          "description": "Get testnet ETH"
-        },
-        {
-          "name": "Docs",
-          "url": "https://ethereum.org/developers",
-          "description": "Ethereum developer docs"
-        }
-      ]
+      "networkId": "eip155:7686600",
+      "slug": "7686600",
+      "name": "Tokenomist Mainnet",
+      "shortName": "Tokenomist",
+      "currency": "Native",
+      "color": "#006D77",
+      "isTestnet": false
     },
     {
       "type": "evm",
-      "networkId": "eip155:97",
-      "slug": "bsc-testnet",
-      "name": "BNB Smart Chain Testnet",
-      "shortName": "BSC Testnet",
-      "description": "BNB Smart Chain testnet for developers",
-      "currency": "tBNB",
-      "color": "#F0B90B",
-      "isTestnet": true,
-      "logo": "assets/networks/97.svg",
-      "links": [
-        {
-          "name": "Faucet",
-          "url": "https://testnet.bnbchain.org/faucet-smart",
-          "description": "Get testnet BNB"
-        },
-        {
-          "name": "Docs",
-          "url": "https://docs.bnbchain.org",
-          "description": "Developer documentation"
-        }
-      ]
+      "networkId": "eip155:7686601",
+      "slug": "7686601",
+      "name": "Tokenomist Testnet",
+      "shortName": "Tokenomist Test",
+      "currency": "Native",
+      "color": "#006D77",
+      "isTestnet": true
     },
     {
       "type": "evm",
-      "networkId": "eip155:31337",
-      "slug": "localhost",
-      "name": "Hardhat",
-      "shortName": "Hardhat",
-      "description": "Local development network (Hardhat/Anvil)",
-      "currency": "ETH",
-      "color": "#FFF100",
-      "isTestnet": true,
-      "links": [
-        {
-          "name": "Docs",
-          "url": "https://hardhat.org/docs",
-          "description": "Hardhat documentation"
-        },
-        {
-          "name": "GitHub",
-          "url": "https://github.com/NomicFoundation/hardhat",
-          "description": "Hardhat GitHub repository"
-        }
-      ]
-    },
-    {
-      "type": "evm",
-      "networkId": "eip155:421614",
-      "slug": "arb-sepolia",
-      "name": "Arbitrum Sepolia",
-      "shortName": "Arb Sepolia",
-      "description": "Arbitrum testnet for developers",
-      "currency": "ETH",
-      "color": "#28A0F0",
-      "isTestnet": true,
-      "logo": "assets/networks/421614.svg",
-      "links": [
-        {
-          "name": "Bridge",
-          "url": "https://bridge.arbitrum.io",
-          "description": "Bridge from Sepolia"
-        },
-        {
-          "name": "Docs",
-          "url": "https://docs.arbitrum.io",
-          "description": "Developer documentation"
-        }
-      ]
-    },
-    {
-      "type": "evm",
-      "networkId": "eip155:11155420",
-      "slug": "op-sepolia",
-      "name": "Optimism Sepolia",
-      "shortName": "OP Sepolia",
-      "description": "Optimism testnet for developers",
-      "currency": "ETH",
-      "color": "#FF0420",
-      "isTestnet": true,
-      "logo": "assets/networks/11155420.svg",
-      "links": [
-        {
-          "name": "Bridge",
-          "url": "https://app.optimism.io/bridge",
-          "description": "Bridge from Sepolia"
-        },
-        {
-          "name": "Docs",
-          "url": "https://docs.optimism.io",
-          "description": "Developer documentation"
-        }
-      ]
-    },
-    {
-      "type": "evm",
-      "networkId": "eip155:84532",
-      "slug": "base-sepolia",
-      "name": "Base Sepolia",
-      "shortName": "Base Sepolia",
-      "description": "Base testnet for developers",
-      "currency": "ETH",
-      "color": "#0052FF",
-      "isTestnet": true,
-      "logo": "assets/networks/84532.svg",
-      "links": [
-        {
-          "name": "Faucet",
-          "url": "https://www.coinbase.com/faucets/base-ethereum-sepolia-faucet",
-          "description": "Get testnet ETH"
-        },
-        {
-          "name": "Docs",
-          "url": "https://docs.base.org",
-          "description": "Developer documentation"
-        }
-      ]
-    },
-    {
-      "type": "evm",
-      "networkId": "eip155:80002",
-      "slug": "polygon-amoy",
-      "name": "Polygon Amoy",
-      "shortName": "Amoy",
-      "description": "Polygon testnet for developers",
-      "currency": "POL",
-      "color": "#8247E5",
-      "isTestnet": true,
-      "logo": "assets/networks/80002.svg",
-      "links": [
-        {
-          "name": "Faucet",
-          "url": "https://faucet.polygon.technology",
-          "description": "Get testnet POL"
-        },
-        {
-          "name": "Docs",
-          "url": "https://docs.polygon.technology",
-          "description": "Developer documentation"
-        }
-      ]
-    },
-    {
-      "type": "evm",
-      "networkId": "eip155:43113",
-      "slug": "avax-fuji",
-      "name": "Avalanche Fuji",
-      "shortName": "Fuji",
-      "description": "Avalanche testnet for developers",
-      "currency": "AVAX",
-      "color": "#E84142",
-      "isTestnet": true,
-      "logo": "assets/networks/43113.svg",
-      "links": [
-        {
-          "name": "Faucet",
-          "url": "https://faucet.avax.network",
-          "description": "Get testnet AVAX"
-        },
-        {
-          "name": "Docs",
-          "url": "https://docs.avax.network",
-          "description": "Developer documentation"
-        }
-      ]
-    },
-    {
-      "type": "solana",
-      "networkId": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
-      "slug": "sol",
-      "name": "Solana",
-      "shortName": "Solana",
-      "description": "High-performance blockchain with fast transactions and low fees",
-      "currency": "SOL",
-      "color": "#9945FF",
-      "isTestnet": false,
-      "logo": "assets/networks/solana.svg",
-      "links": [
-        {
-          "name": "Website",
-          "url": "https://solana.com",
-          "description": "Official Solana website"
-        },
-        {
-          "name": "Docs",
-          "url": "https://solana.com/docs",
-          "description": "Developer documentation"
-        },
-        {
-          "name": "GitHub",
-          "url": "https://github.com/solana-labs",
-          "description": "Solana Labs GitHub"
-        }
-      ]
-    },
-    {
-      "type": "solana",
-      "networkId": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
-      "slug": "sol-devnet",
-      "name": "Solana Devnet",
-      "shortName": "SOL Devnet",
-      "description": "Solana development network for testing",
-      "currency": "SOL",
-      "color": "#9945FF",
-      "isTestnet": true,
-      "logo": "assets/networks/solana.svg",
-      "links": [
-        {
-          "name": "Faucet",
-          "url": "https://faucet.solana.com",
-          "description": "Get devnet SOL"
-        },
-        {
-          "name": "Docs",
-          "url": "https://solana.com/docs",
-          "description": "Developer documentation"
-        }
-      ]
-    },
-    {
-      "type": "solana",
-      "networkId": "solana:4uhcVJyU9pJkvQyS88uRDiswHXSCkY3z",
-      "slug": "sol-testnet",
-      "name": "Solana Testnet",
-      "shortName": "SOL Testnet",
-      "description": "Solana testnet for validators and developers",
-      "currency": "SOL",
-      "color": "#9945FF",
-      "isTestnet": true,
-      "logo": "assets/networks/solana.svg",
-      "links": [
-        {
-          "name": "Faucet",
-          "url": "https://faucet.solana.com",
-          "description": "Get testnet SOL"
-        }
-      ]
-    },
-    {
-      "type": "bitcoin",
-      "networkId": "bip122:000000000019d6689c085ae165831e93",
-      "slug": "btc",
-      "name": "Bitcoin Mainnet",
-      "shortName": "Bitcoin",
-      "description": "The original decentralized cryptocurrency network",
-      "currency": "BTC",
-      "color": "#F7931A",
-      "isTestnet": false,
-      "logo": "assets/networks/bitcoin-mainnet.svg",
-      "links": [
-        {
-          "name": "Website",
-          "url": "https://bitcoin.org",
-          "description": "Official Bitcoin website"
-        },
-        {
-          "name": "Whitepaper",
-          "url": "https://bitcoin.org/bitcoin.pdf",
-          "description": "Bitcoin whitepaper"
-        },
-        {
-          "name": "GitHub",
-          "url": "https://github.com/bitcoin/bitcoin",
-          "description": "Bitcoin Core repository"
-        }
-      ]
-    },
-    {
-      "type": "bitcoin",
-      "networkId": "bip122:00000000da84f2bafbbc53dee25a72ae",
-      "slug": "tbtc",
-      "name": "Bitcoin Testnet4",
-      "shortName": "BTC Testnet4",
-      "description": "Bitcoin testnet for developers - Testnet4",
-      "currency": "tBTC",
-      "color": "#F7931A",
-      "isTestnet": true,
-      "logo": "assets/networks/bitcoin-mainnet.svg",
-      "links": [
-        {
-          "name": "Faucet",
-          "url": "https://mempool.space/testnet4/faucet",
-          "description": "Get testnet BTC"
-        }
-      ]
+      "networkId": "eip155:919193",
+      "slug": "919193",
+      "name": "RAAKH Development (KHAS)",
+      "shortName": "RAAKH",
+      "currency": "KHAS",
+      "color": "#006D77",
+      "isTestnet": true
     }
   ]
 }

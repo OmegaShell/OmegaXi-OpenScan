@@ -77,9 +77,10 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
   const enabledNetworks = useMemo(() => getEnabledNetworks(), []);
 
   const setRpcUrls = useCallback((next: RpcUrlsContextType) => {
-    setRpcUrlsState(next);
+    const fixed = getEffectiveRpcUrls();
+    setRpcUrlsState(fixed);
     try {
-      saveRpcUrlsToStorage(next);
+      saveRpcUrlsToStorage(fixed);
     } catch (err) {
       logger.warn("Failed to persist rpc urls", err);
     }
@@ -104,16 +105,7 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
       const loadedNetworks = await loadNetworks();
       setNetworks(loadedNetworks);
 
-      // Fetch metadata RPCs if cache is stale or missing, then update RPC state
-      if (!isMetadataRpcCacheFresh()) {
-        try {
-          const rpcs = await fetchAllRpcs();
-          saveMetadataRpcsToStorage(rpcs);
-        } catch (err) {
-          logger.warn("Failed to fetch metadata RPCs:", err);
-        }
-      }
-
+      // OmegaPi endpoints are pinned; do not discover or persist third-party RPCs.
       setRpcUrlsState(getEffectiveRpcUrls({ excludeWorkerProxy: !readWorkerProxyRpcSetting() }));
     } catch (err) {
       setNetworksError(err instanceof Error ? err.message : "Failed to load networks");

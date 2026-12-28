@@ -17,7 +17,7 @@ try {
 }
 
 const isGhPages = process.env.GITHUB_PAGES === "true";
-const base = isGhPages ? "/explorer/" : "/";
+const base = process.env.OMEGA_XI_BASE || (isGhPages ? "/explorer/" : "/");
 
 export default defineConfig({
   base,

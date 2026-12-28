@@ -41,7 +41,7 @@ const Footer: React.FC<FooterProps> = ({ className = "" }) => {
   return (
     <footer className={`app-footer ${isSuperUser ? "super-user-active" : ""} ${className}`}>
       <div className="footer-content">
-        <div className="footer-left">
+        <div className="footer-left"><span>OmegaXi · OpenScan MIT source © 2025 OpenScan</span>
           <button
             type="button"
             onClick={() => window.open(`${DOCS_URL}/introduction`, "_blank", "noopener,noreferrer")}

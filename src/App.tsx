@@ -94,7 +94,7 @@ function SubdomainRedirect() {
 
 // Separate component that uses the theme context
 function AppContent() {
-  useRpcAutoSync();
+  // OmegaPi endpoints are fixed.
 
   const onAppReadyCallback = useCallback(async () => {}, []);
 
@@ -132,13 +132,13 @@ function AppContent() {
           <div className="app-content">
             <Navbar />
             <NotificationDisplay />
-            <SubdomainRedirect />
+
             <Routes>
               <Route path="/" element={<LazyHome />} />
               <Route path="search" element={<LazySearch />} />
               <Route path="settings" element={<LazySettings />} />
-              <Route path="devtools" element={<LazyDevTools />} />
-              <Route path="rpcs" element={<LazyRpcs />} />
+              <Route path="devtools" element={<Navigate to="/" replace />} />
+              <Route path="rpcs" element={<Navigate to="/" replace />} />
               <Route path="profile/:profileType/:profileId" element={<LazyProfile />} />
               <Route path="supporters" element={<LazySupporters />} />
               {/* Bitcoin Mainnet routes (must come before :networkId catch-all) */}

@@ -28,13 +28,8 @@ export class EVMAdapter extends NetworkAdapter {
     super(networkId);
     this.client = client;
 
-    if (networkId === NONCE_LOOKUP_CHAIN_ID) {
-      const rethClient = getRethClient();
-      const nonceLookup = new NonceLookupService(rethClient);
-      this.initTxSearch(client, nonceLookup);
-    } else {
-      this.initTxSearch(client);
-    }
+    // Never use external nonce lookup providers in OmegaXi.
+    this.initTxSearch(client);
   }
 
   protected getClient(): EthereumClient {

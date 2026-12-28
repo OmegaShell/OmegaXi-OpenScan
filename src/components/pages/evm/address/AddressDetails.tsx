@@ -206,60 +206,8 @@ const AddressDisplay: React.FC<AddressDisplayProps> = React.memo(
     );
 
     const handleWriteFunction = useCallback(async () => {
-      if (!selectedWriteFunction) return;
-
-      try {
-        // Prepare function arguments
-        const args: unknown[] = [];
-        if (selectedWriteFunction.inputs && selectedWriteFunction.inputs.length > 0) {
-          for (const input of selectedWriteFunction.inputs) {
-            const paramName = input.name || `param${selectedWriteFunction.inputs.indexOf(input)}`;
-            const value = functionInputs[paramName];
-
-            if (!value && value !== "0") {
-              notify.warning(t("contract.missingParam", { paramName }));
-              return;
-            }
-
-            args.push(value);
-          }
-        }
-
-        // Prepare transaction value for payable functions
-        let txValue: bigint | undefined;
-        const valueKey = "_value";
-        if (selectedWriteFunction.stateMutability === "payable" && functionInputs[valueKey]) {
-          try {
-            txValue = parseEther(functionInputs[valueKey]);
-          } catch (_e) {
-            notify.error(t("contract.invalidEthValue"));
-            return;
-          }
-        }
-
-        // Call the contract
-        writeContract({
-          address: addressHash as `0x${string}`,
-          abi: contractData?.abi || [],
-          functionName: selectedWriteFunction.name,
-          args: args,
-          value: txValue,
-        });
-      } catch (err) {
-        logger.error("Error writing to contract:", err);
-        notify.error(
-          t("contract.error", { message: err instanceof Error ? err.message : "Unknown error" }),
-        );
-      }
-    }, [
-      selectedWriteFunction,
-      functionInputs,
-      addressHash,
-      contractData?.abi,
-      writeContract,
-      notify,
-      t,
-    ]);
+      notify.warning("OmegaXi is read-only.");
+    }, [notify]);
 
     const handleReadFunction = useCallback(async () => {
       if (!selectedReadFunction || !contractData) return;
@@ -788,13 +736,7 @@ const AddressDisplay: React.FC<AddressDisplayProps> = React.memo(
 
                         {/* Write Functions (payable/nonpayable) */}
                         {(() => {
-                          const writeFunctions = contractData.abi.filter(
-                            (item: ABI): item is FunctionABI =>
-                              item.type === "function" &&
-                              ((item as FunctionABI).stateMutability === "payable" ||
-                                (item as FunctionABI).stateMutability === "nonpayable" ||
-                                !(item as FunctionABI).stateMutability),
-                          );
+                          const writeFunctions: FunctionABI[] = [];
                           return (
                             writeFunctions.length > 0 && (
                               <div className="functions-section">

@@ -1,5 +1,6 @@
 // src/config/rpcConfig.ts
 import type { RpcUrlsContextType } from "../types";
+import { OMEGA_PI_RPC } from "./omegaPi";
 
 /**
  * Get RPC URLs for a given network identifier (returns array for fallback support)
@@ -8,6 +9,6 @@ import type { RpcUrlsContextType } from "../types";
  * @param rpcUrlsMap - RPC URLs map from context/storage
  */
 export function getRPCUrls(networkId: string, rpcUrlsMap: RpcUrlsContextType): string[] {
-  const urls = rpcUrlsMap[networkId];
+  const urls = OMEGA_PI_RPC[networkId];
   return urls ?? [];
 }
