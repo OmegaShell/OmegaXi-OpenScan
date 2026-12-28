@@ -64,14 +64,11 @@ const SETTINGS_ACTIVE_TAB_KEY = "openscan_settings_active_tab";
 type SettingsTab = "network" | "providers" | "display" | "advanced";
 
 const SETTINGS_TABS: Array<{ id: SettingsTab; label: string }> = [
-  { id: "network", label: "🌐 Network" },
-  { id: "providers", label: "🔑 Providers" },
   { id: "display", label: "🎨 Display" },
-  { id: "advanced", label: "🧪 Advanced" },
 ];
 
 const isValidSettingsTab = (value: string | null): value is SettingsTab =>
-  value === "network" || value === "providers" || value === "display" || value === "advanced";
+  value === "display";
 
 const getInfuraUrl = (chainId: number, apiKey: string): string | null => {
   const slug = INFURA_NETWORKS[chainId];
@@ -109,7 +106,7 @@ const Settings: React.FC = () => {
   const { settings, updateSettings, isSuperUser, toggleSuperUserMode } = useSettings();
   const { enabledNetworks } = useNetworks();
   const { isMetaMaskAvailable, isSupported, setAsDefaultExplorer } = useMetaMaskExplorer();
-  const [activeTab, setActiveTab] = useState<SettingsTab>("network");
+  const [activeTab, setActiveTab] = useState<SettingsTab>("display");
   const [localRpc, setLocalRpc] = useState<Record<string, string | RPCUrls>>({
     ...rpcUrls,
   });

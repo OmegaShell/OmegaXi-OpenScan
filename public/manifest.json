@@ -1,17 +1,17 @@
 {
-	"short_name": "OpenScan",
-	"name": "OpenScan - Open-Source Blockchain Explorer",
-	"description": "Decentralized blockchain explorer for Bitcoin, Ethereum, and EVM networks. Search transactions, addresses, ENS domains, and smart contracts.",
-	"icons": [
-		{
-			"src": "openscan-logo.png",
-			"type": "image/png",
-			"sizes": "640x640",
-			"purpose": "any maskable"
-		}
-	],
-	"start_url": ".",
-	"display": "standalone",
-	"theme_color": "#000000",
-	"background_color": "#ffffff"
+  "short_name": "OmegaXi",
+  "name": "OmegaXi \u00b7 Multi-chain Explorer",
+  "description": "OmegaXi multi-chain explorer via OmegaPi RPC",
+  "icons": [
+    {
+      "src": "omega-xi.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#006D77",
+  "background_color": "#ffffff"
 }

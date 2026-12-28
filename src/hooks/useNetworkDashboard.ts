@@ -61,6 +61,23 @@ export function useNetworkDashboard(network: NetworkConfig | number): DashboardD
 
     try {
       const adapter = dataService.getEVMAdapter();
+      // RAAKH Pi proxy is intentionally limited to five requests/second.
+      // One full-block call yields its current timestamp and actual transaction objects.
+      if (chainId === 919193) {
+        const latest = await adapter.getBlockWithTransactions("latest");
+        setData({
+          price: null,
+          gasPrice: null,
+          gasPrices: null,
+          blockNumber: latest.number,
+          latestBlocks: [latest],
+          latestTransactions: latest.transactionDetails.slice(0, TXS_TO_FETCH),
+          loading: false,
+          error: null,
+          lastUpdated: Date.now(),
+        });
+        return;
+      }
       // Fetch network stats, gas prices, and price in parallel
       // For L2s, price is fetched from mainnet pools
       const [statsResult, gasPricesResult, priceResult] = await Promise.all([

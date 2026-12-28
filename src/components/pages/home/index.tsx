@@ -6,7 +6,6 @@ import { useNetworks } from "../../../context/AppContext";
 import { useSettings } from "../../../context/SettingsContext";
 import { getChainIdFromNetwork } from "../../../utils/networkResolver";
 import NetworkIcon from "../../common/NetworkIcon";
-import TierBadge from "../../common/TierBadge";
 import HomeSearchBar from "./HomeSearchBar";
 
 interface NetworkCardProps {
@@ -31,9 +30,7 @@ const NetworkCard: React.FC<NetworkCardProps> = ({ network, showChainId = false 
           <div className="network-card-info">
             <div className="network-card-title-row">
               <h3 className="network-card-title">{network.name}</h3>
-              {network.networkId !== "eip155:1" && (
-                <TierBadge subscription={network.subscription} size="small" />
-              )}
+              
             </div>
             {showChainId && chainId !== undefined && (
               <div className="network-card-chain-id">
@@ -82,8 +79,9 @@ export default function Home() {
   return (
     <div className="home-container">
       <div className="home-content page-card">
-        <h1 className="home-title">{t("title")}</h1>
+        <h1 className="home-title">Ω.Ξ · OmegaXi</h1>
 
+        <p style={{textAlign:"center",margin:"0 0 16px"}}>Multi-chain Explorer · OmegaPi RPC</p>
         <HomeSearchBar networks={enabledNetworks} />
 
         {featuredNetworks.length > 0 && (

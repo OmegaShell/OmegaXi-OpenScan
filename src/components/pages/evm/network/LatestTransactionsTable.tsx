@@ -91,7 +91,7 @@ const LatestTransactionsTable: React.FC<LatestTransactionsTableProps> = ({
           ))}
         </div>
       ) : transactions.length === 0 ? (
-        <div className="dashboard-table-empty">{t("noTransactionsFound")}</div>
+        <div className="dashboard-table-empty">{networkId === 919193 ? "No transactions returned in the latest block" : "No transactions returned from the sampled blocks"}</div>
       ) : (
         <div className="dashboard-table-compact">
           {transactions.map((tx) => (

@@ -28,11 +28,15 @@ export default function Network() {
 
   // Generate title based on network
   // Strip "Ethereum" from network names (e.g., "Ethereum Mainnet" -> "MAINNET")
-  const rawName = networkConfig?.name?.toUpperCase() || "OPENSCAN";
+  const rawName = networkConfig?.name?.toUpperCase() || "OMEGAXI";
   const networkName = rawName.replace(/^ETHEREUM\s*/i, "").trim();
   const networkColor = networkConfig?.color || "#627eea";
   const hasNetworkName = networkName.length > 0;
   const currency = networkConfig?.currency || "ETH";
+  const head = dashboard.latestBlocks[0];
+  const headSeconds = head ? Number(head.timestamp) : Number.NaN;
+  const age = Number.isFinite(headSeconds) ? Math.max(0, Math.round(Date.now()/1000-headSeconds)) : null;
+  const stale = age !== null && age > 120;
 
   return (
     <div className="container-wide">
@@ -58,6 +62,9 @@ export default function Network() {
           <p className="error-text-center">{t("errorLoadingData", { error: dashboard.error })}</p>
         )}
 
+        <p role="status" style={{padding:"10px 12px",borderRadius:8,border:"1px solid currentColor",color:stale?"#cc8500":"inherit"}}>
+          Source: OmegaPi RPC · {age === null ? "Head timestamp unavailable" : `Head age: ${age.toLocaleString()} s${stale ? " · STALE — historical data, not live" : ""}`}
+        </p>
         <DashboardStats
           price={dashboard.price}
           gasPrice={dashboard.gasPrice}
