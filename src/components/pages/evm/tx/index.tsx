@@ -10,6 +10,7 @@ import type { DataWithMetadata, Transaction } from "../../../../types";
 import { logger } from "../../../../utils/logger";
 import Breadcrumb from "../../../common/Breadcrumb";
 import LoaderWithTimeout from "../../../common/LoaderWithTimeout";
+import { usePsiTransactionFlow } from "../../omega/usePsiTransactionFlow";
 import { TransactionFlow,extractEvmFlow } from "../../omega/TransactionFlow";
 import { L } from "../../../../i18n";
 import TransactionDisplay from "./TransactionDisplay";
@@ -44,6 +45,7 @@ export default function Tx() {
 
   // Extract actual transaction data based on selected provider
   const transaction = useSelectedData(transactionResult, selectedProvider);
+  const psiGraph=usePsiTransactionFlow(networkId,transaction?.hash);
 
   useEffect(() => {
     if (!dataService || !txHash) {
@@ -137,7 +139,7 @@ export default function Tx() {
         ]}
       />
       {transaction ? (
-        <><TransactionFlow key={transaction.hash} edges={extractEvmFlow(transaction,networkConfig?.currency||"")} networkId={networkId} source="Ω.Π RPC · Receipt"/>
+        <><TransactionFlow key={transaction.hash} edges={psiGraph.edges??extractEvmFlow(transaction,networkConfig?.currency||"")} networkId={networkId} source={psiGraph.result?L("Ω.Ψ · استخراج از رسید RPC","Ω.Ψ · RPC-derived receipt"):L("Ω.Π · رسید RPC (نمایش محلی)","Ω.Π · RPC receipt (local view)")} truncated={psiGraph.result?.truncated}/>
         <TransactionDisplay
           transaction={transaction}
           networkId={networkId}
