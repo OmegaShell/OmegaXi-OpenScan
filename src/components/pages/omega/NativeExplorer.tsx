@@ -43,7 +43,7 @@ export default function NativeExplorer({tron=false,graphOnly=false}:{tron?:boole
  }catch(e){if(task===dashTask.current)setDashboard({loading:false,blocks:[],txs:[],status:null,error:String(e)});}finally{if(dashActive.current===net)dashActive.current='';}}
  useEffect(()=>{if(!graphOnly)void loadDashboard();},[net,graphOnly]);
  useEffect(()=>{const a=params.get("address");if(!graphOnly&&tron&&a&&/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(a)){setQuery(a);void run("search",a,"address");}},[graphOnly,tron,params.get("address")]);
- useEffect(()=>{if(graphOnly&&graphAvailable)void loadGraph('TSUUVjysXV8YqHytSNjfkNXnnB49QDvZpx','89154926','89154975');},[graphOnly,graphAvailable]);
+ useEffect(()=>{if(graphOnly&&graphAvailable){setGraphAddress("TSUUVjysXV8YqHytSNjfkNXnnB49QDvZpx");setRangeFrom("89154926");setRangeTo("89154975");void loadGraph("TSUUVjysXV8YqHytSNjfkNXnnB49QDvZpx","89154926","89154975");}},[graphOnly,graphAvailable]);
  useEffect(()=>{if(result)document.getElementById('native-detail')?.scrollIntoView({block:'start',behavior:'smooth'});},[result]);
  async function run(action:'status'|'search',given?:string,forcedKind?:'block'|'tx'|'address'){if(busy)return;setBusy(true);setError('');setResult(null);setRows([]);setGraphResult(null);setGraphError('');setGraphSelected('');setGraphAddress('');setRangeFrom('');setRangeTo('');setRequestedAddress('');try{
   const q=(given??query).trim();if(!name)throw Error(L("شبکه پشتیبانی نمی‌شود","Network not supported"));

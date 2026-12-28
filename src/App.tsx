@@ -125,9 +125,9 @@ function AppContent() {
               <Route path="/" element={<LazyHome />} />
               <Route path="search" element={<LazySearch />} />
               <Route path="market" element={<MarketPage />} />
-              <Route path="graph" element={<NativeExplorer tron graphOnly />} />
-              <Route path="tron" element={<NativeExplorer tron />} />
-              <Route path="native/:network" element={<NativeExplorer />} />
+              <Route path="graph" element={<NativeExplorer key="graph-route" tron graphOnly />} />
+              <Route path="tron" element={<NativeExplorer key="tron-route" tron />} />
+              <Route path="native/:network" element={<NativeExplorer key="native-route" />} />
               <Route path="settings" element={<LazySettings />} />
               <Route path="devtools" element={<Navigate to="/" replace />} />
               <Route path="rpcs" element={<Navigate to="/" replace />} />

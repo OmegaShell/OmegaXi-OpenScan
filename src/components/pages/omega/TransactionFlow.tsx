@@ -9,10 +9,11 @@ const transferTopic="0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df
 const isAddress=(v:unknown):v is string=>typeof v==="string"&&/^0x[0-9a-fA-F]{40}$/.test(v);
 const topicAddress=(v:unknown)=>typeof v==="string"&&/^0x0{24}[0-9a-fA-F]{40}$/.test(v)?"0x"+v.slice(-40).toLowerCase():null;
 const short=(s:string)=>s.slice(0,8)+"…"+s.slice(-5);
+const exactNative=(raw:bigint)=>{const scale=10n**18n;const fraction=(raw%scale).toString().padStart(18,"0").replace(/0+$/,"");return (raw/scale).toString()+(fraction?"."+fraction:"");};
 const validRaw=(v:unknown)=>typeof v==="string"&&/^0x[0-9a-fA-F]{64}$/.test(v);
 export function extractEvmFlow(tx:Transaction,currency:string):FlowEdge[]{
  const edges:FlowEdge[]=[];const to=tx.to||tx.receipt?.contractAddress;
- if(isAddress(tx.from)&&isAddress(to)){let label=L("فراخوانی تراکنش","Transaction call");try{const raw=BigInt(tx.value??"0");if(raw>0n)label=L("مقدار درخواست‌شده","Requested value")+" "+(Number(raw)/1e18).toPrecision(8)+" "+currency;}catch{}if(tx.receipt?.status==="0x0")label=L("فراخوانی ناموفق","Failed call");edges.push({from:tx.from.toLowerCase(),to:to.toLowerCase(),label,kind:"call"});}
+ if(isAddress(tx.from)&&isAddress(to)){let label=L("فراخوانی تراکنش","Transaction call");try{const raw=BigInt(tx.value??"0");if(raw>0n)label=L("مقدار درخواست‌شده","Requested value")+" "+exactNative(raw)+" "+currency;}catch{}if(tx.receipt?.status==="0x0")label=L("فراخوانی ناموفق","Failed call");edges.push({from:tx.from.toLowerCase(),to:to.toLowerCase(),label,kind:"call"});}
  if(tx.receipt?.status==="0x0")return edges;
  for(const log of tx.receipt?.logs||[]){const topics=log.topics||[];if(topics[0]?.toLowerCase()!==transferTopic||!isAddress(log.address))continue;const from=topicAddress(topics[1]),to=topicAddress(topics[2]);if(!from||!to)continue;try{const nft=topics.length===4&&validRaw(topics[3]);if(!nft&&!(topics.length===3&&validRaw(log.data)))continue;const value=BigInt(nft?topics[3]!:log.data).toString();edges.push({from,to,label:nft?"NFT #"+value:L("مقدار خام انتقال: ","Raw transfer amount: ")+value,kind:"transfer",contract:log.address.toLowerCase()});}catch{}}
  return edges;
