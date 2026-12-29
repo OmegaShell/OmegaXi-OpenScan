@@ -89,7 +89,7 @@ const Navbar = () => {
           {/* Left side - Logo and Search */}
           <div className="navbar-left">
             <NavbarLogo />
-            <div className="omega-section-nav"><Link to={"/graph?network="+encodeURIComponent(graphNetwork)}>{fa?"گراف":"Graph"}</Link><Link to="/market">{fa?"بازار":"Markets"}</Link></div>
+            <div className="omega-section-nav"><Link to={graphCandidate==="btc"?"/btc/graph":"/graph?network="+encodeURIComponent(graphNetwork)}>{fa?"گراف":"Graph"}</Link><Link to="/market">{fa?"بازار":"Markets"}</Link></div>
             {/* Search Box - hidden on mobile */}
             {shouldShowSearch && (
               <form onSubmit={handleSearch} className="search-form hide-mobile">

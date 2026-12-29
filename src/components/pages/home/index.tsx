@@ -88,7 +88,7 @@ export default function Home() {
 
         <div className="network-grid omega-network-grid">
           {featuredNetworks.map(network => <NetworkCard key={network.networkId} network={network} showChainId={isSuperUser} />)}
-          {[["/tron","Tron"],["/native/solana","Solana"],["/native/ton","TON"],["/native/aptos","Aptos"],["/btc","Bitcoin"]].map(([url,name]) => <Link key={url} to={url!} className="network-card-link"><div className="network-card"><div className="network-card-header"><span className="network-card-icon omega-native-icon" aria-hidden="true">{name!.slice(0,2).toUpperCase()}</span><div className="network-card-info"><h3 className="network-card-title">{networkDisplayName(name!)}</h3><small>{L("RPC بومی","Native RPC")}</small></div></div></div></Link>)}
+          {[["/tron","Tron"],["/native/solana","Solana"],["/native/ton","TON"],["/native/aptos","Aptos"],["/btc","Bitcoin"]].map(([url,name]) => <Link key={url} to={url!} className="network-card-link"><div className="network-card"><div className="network-card-header"><span className="network-card-icon omega-native-icon" aria-hidden="true">{name==="Bitcoin"?<img src="/mcp/assets/bitcoin.png" alt="Bitcoin" style={{width:"100%",height:"100%",objectFit:"contain"}}/>:name!.slice(0,2).toUpperCase()}</span><div className="network-card-info"><h3 className="network-card-title">{networkDisplayName(name!)}</h3><small>{L("RPC بومی","Native RPC")}</small></div></div></div></Link>)}
           {isLoading && productionNetworks.length === 0 && featuredNetworks.length === 0 ? <p className="loading-text">{t("loading")}</p> : productionNetworks.map(network => <NetworkCard key={network.networkId} network={network} showChainId={isSuperUser} />)}
         </div>
 

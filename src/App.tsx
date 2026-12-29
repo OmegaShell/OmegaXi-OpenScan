@@ -136,6 +136,7 @@ function AppContent() {
               <Route path="supporters" element={<LazySupporters />} />
               {/* Bitcoin Mainnet routes (must come before :networkId catch-all) */}
               <Route path="btc" element={<BitcoinExplorer />} />
+              <Route path="btc/graph" element={<BitcoinExplorer />} />
               <Route path="btc/blocks" element={<BitcoinExplorer />} />
               <Route path="btc/block/:filter" element={<BitcoinExplorer />} />
               <Route path="btc/txs" element={<BitcoinExplorer />} />
