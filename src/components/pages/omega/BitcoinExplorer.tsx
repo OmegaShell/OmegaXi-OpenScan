@@ -3,6 +3,7 @@ import {useNavigate,useParams,Link} from "react-router-dom";
 import {useTranslation} from "react-i18next";
 import {L} from "../../../i18n";
 import DashboardShell from "../evm/network/DashboardShell";
+import BitcoinAlerts from "./BitcoinAlerts";
 import InteractiveBitcoinGraph from "./InteractiveBitcoinGraph";
 import {useMarketPrice} from "./NetworkFeeStats";
 const BTC=/^(?:[13][1-9A-HJ-NP-Za-km-z]{25,34}|bc1[ac-hj-np-z02-9]{11,87})$/;
@@ -37,9 +38,11 @@ export default function BitcoinExplorer(){
  blocks={<section className="dashboard-table-section">{title(L("آخرین بلاک","Latest block"))}{head?blockCard(head):<p>—</p>}</section>}
  transactions={<section className="dashboard-table-section">{title(L("تراکنش‌های منتخب از آخرین بلاک","Transactions from latest block"))}{rows(head?.transaction_ids||[])}</section>}>
  {busy&&<p>{L("در حال استعلام…","Loading…")}</p>}{error&&<p role="alert">{error}</p>}
+ {data?.block&&<BitcoinAlerts mode="block" value={String(data.block.block_number)}/>}
  {data?.block&&<section className="omega-insight-card"><h2>{L("بلوک","Block")} {data.block.block_number}</h2><p>{data.block.block_hash}</p><p>{data.block.transaction_count} {L("تراکنش؛ صفحهٔ اول","transactions; first page")}</p>{rows(data.block.transaction_ids||[])}</section>}
+ {data?.balance&&<BitcoinAlerts mode="address" value={data.balance.address}/>}
  {data?.balance&&<section className="omega-insight-card"><h2 dir="ltr">{data.balance.address} {labels(data.balance.address).join(" ")}</h2><p>{L("موجودی تأیید شده","Confirmed balance")}: {data.balance.confirmed_btc} BTC</p><p>{L("تعداد تراکنش‌ها","Transactions")}: {data.balance.confirmed_transaction_count}</p>{rows((data.history?.confirmed_transactions||[]).map((x:any)=>x.txid))}</section>}
- {tx&&<section className="omega-insight-card"><h2>{L("تراکنش","Transaction")}</h2><p dir="ltr">{tx.transaction_hash}</p><div className="dashboard-stats-row">{card(L("کارمزد","Fee"),tx.fee_btc+" BTC")}{card(L("مجموع خروجی شامل تغییر","Output total including change"),tx.sum_output_btc+" BTC")}{card(L("ورودی‌ها","Inputs"),tx.input_count)}{card(L("خروجی‌ها","Outputs"),tx.output_count)}</div><InteractiveBitcoinGraph txid={tx.transaction_hash}/><h3>{L("ورودی‌ها","Inputs")}</h3>{tx.inputs.map((x:any,i:number)=><p key={i}>{link(x.address)} · {amount(x.value_satoshi)}</p>)}<h3>{L("خروجی‌ها","Outputs")}</h3>{tx.outputs.map((x:any,i:number)=><p key={i}>{link(x.address)} · {amount(x.value_satoshi)}</p>)}</section>}
+ {tx&&<section className="omega-insight-card"><h2>{L("تراکنش","Transaction")}</h2><p dir="ltr">{tx.transaction_hash}</p><div className="dashboard-stats-row">{card(L("کارمزد","Fee"),tx.fee_btc+" BTC")}{card(L("مجموع خروجی شامل تغییر","Output total including change"),tx.sum_output_btc+" BTC")}{card(L("ورودی‌ها","Inputs"),tx.input_count)}{card(L("خروجی‌ها","Outputs"),tx.output_count)}</div><InteractiveBitcoinGraph txid={tx.transaction_hash}/><BitcoinAlerts mode="transaction" value={tx.transaction_hash}/><h3>{L("ورودی‌ها","Inputs")}</h3>{tx.inputs.map((x:any,i:number)=><p key={i}>{link(x.address)} · {amount(x.value_satoshi)}</p>)}<h3>{L("خروجی‌ها","Outputs")}</h3>{tx.outputs.map((x:any,i:number)=><p key={i}>{link(x.address)} · {amount(x.value_satoshi)}</p>)}</section>}
  {data&&(data.matched_addresses||data.labels)&&<section className="omega-insight-card"><h2>{L("تطبیق فهرست رسمی Ω.Ψ","Ω.Ψ official list matches")}</h2><p>{L("OFAC SDN، تطبیق دقیق؛ عدم تطبیق به معنی نبود ریسک نیست.","OFAC SDN, exact address matching; no match does not establish low risk.")}</p>{(data.matched_addresses||data.labels?.matched_addresses||[]).map((x:any)=><p key={x.address}>{x.address} #OFAC_SDN</p>)}<p>{L("تاریخ انتشار","Publication date")}: {data.source?.source_published_at||data.labels?.source?.source_published_at}</p></section>}
  {data&&<details className="omega-insight-card"><summary>{L("پاسخ خام","Raw data")}</summary><pre dir="ltr" style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{JSON.stringify(data,null,2)}</pre></details>}
  </DashboardShell>
