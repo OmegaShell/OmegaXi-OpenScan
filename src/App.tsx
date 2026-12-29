@@ -11,6 +11,7 @@ import ValidateNetwork from "./components/common/ValidateNetwork";
 import Navbar from "./components/navbar";
 import MarketPage from "./components/pages/omega/OmegaInsights";
 import NativeExplorer from "./components/pages/omega/NativeExplorer";
+import BitcoinExplorer from "./components/pages/omega/BitcoinExplorer";
 import "./styles/base.css";
 import "./styles/styles.css";
 import "./styles/layouts.css";
@@ -134,12 +135,12 @@ function AppContent() {
               <Route path="profile/:profileType/:profileId" element={<LazyProfile />} />
               <Route path="supporters" element={<LazySupporters />} />
               {/* Bitcoin Mainnet routes (must come before :networkId catch-all) */}
-              <Route path="btc" element={<LazyBitcoinNetwork />} />
-              <Route path="btc/blocks" element={<LazyBitcoinBlocks />} />
-              <Route path="btc/block/:filter" element={<LazyBitcoinBlock />} />
-              <Route path="btc/txs" element={<LazyBitcoinTxs />} />
-              <Route path="btc/tx/:filter" element={<LazyBitcoinTx />} />
-              <Route path="btc/address/:address" element={<LazyBitcoinAddress />} />
+              <Route path="btc" element={<BitcoinExplorer />} />
+              <Route path="btc/blocks" element={<BitcoinExplorer />} />
+              <Route path="btc/block/:filter" element={<BitcoinExplorer />} />
+              <Route path="btc/txs" element={<BitcoinExplorer />} />
+              <Route path="btc/tx/:filter" element={<BitcoinExplorer />} />
+              <Route path="btc/address/:address" element={<BitcoinExplorer />} />
               <Route path="btc/mempool" element={<LazyBitcoinMempool />} />
               <Route path="btc/mempool/:filter" element={<LazyBitcoinTx />} />
               {/* Bitcoin Testnet4 routes */}
